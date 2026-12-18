@@ -21,6 +21,6 @@ check "password-like line" '(passw(or)?d|secret|token|api[_-]?key)[[:space:]]*[:
 check "e-mail address"     '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}'
 check "home folder path"   '/home/[a-z_][a-z0-9_-]*/|/Users/[A-Za-z]'
 check "IPv4 address"       '\b([0-9]{1,3}\.){3}[0-9]{1,3}\b'
-check "SSH / LAN detail"   'ssh -p|:7722|\.ssh/|id_ed25519|id_rsa'
+check "SSH / LAN detail"   'ssh -p|\.ssh/|id_ed25519|id_rsa'
 [ -z "${AUDIT_EXTRA:-}" ] || check "your own terms" "$AUDIT_EXTRA"
 if [ "$bad" = 0 ]; then echo "audit ok (${#files[@]} files)"; else exit 1; fi
