@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # weekly: a new EL10 kernel-devel can bring another backport
+    - cron: "17 5 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Unit tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: ShellCheck
+        run: shellcheck install-el10.sh tests/*.sh tools/*.sh
+
+      - name: Secrets audit
+        run: bash tools/audit.sh
+
+  build:
+    name: build (${{ matrix.name }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: rocky-10
+            image: docker.io/rockylinux/rockylinux:10
+          - name: alma-10
+            image: docker.io/library/almalinux:10
+          - name: stream-10
+            image: quay.io/centos/centos:stream10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build the patched module against the image's kernel-devel
+        env:
+          IMAGE: ${{ matrix.image }}
+        run: bash tests/build-in-container.sh "$IMAGE"

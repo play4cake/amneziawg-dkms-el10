@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b0f1f"/><stop offset="0.6" stop-color="#141b3d"/><stop offset="1" stop-color="#1d2a5c"/></linearGradient>
+    <linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fb4ff"/><stop offset="1" stop-color="#5b6cff"/></linearGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5eead4"/><stop offset="1" stop-color="#10b981"/></linearGradient>
+    <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="20" cy="20" r="1.2" fill="#b7c6ff"/></pattern>
+  </defs>
+  <rect width="1280" height="320" fill="url(#bg)"/><rect width="1280" height="320" fill="url(#dots)" opacity="0.12"/>
+  <g transform="translate(62,64) scale(0.75)">
+    <path d="M128 22 L216 56 V124 C216 180 180 214 128 236 C76 214 40 180 40 124 V56 Z" fill="#111733" stroke="url(#a)" stroke-width="14" stroke-linejoin="round"/>
+    <g fill="none" stroke="url(#b)" stroke-width="11" stroke-linecap="round"><path d="M78 158 C78 116 100 92 128 92 C156 92 178 116 178 158"/><path d="M100 158 C100 130 112 116 128 116 C144 116 156 130 156 158"/></g>
+    <rect x="112" y="146" width="32" height="32" rx="6" fill="#111733" stroke="#8fb4ff" stroke-width="6"/>
+    <g stroke="#8fb4ff" stroke-width="5" stroke-linecap="round"><path d="M120 186 v8 M136 186 v8 M120 138 v-8 M136 138 v-8"/></g>
+  </g>
+  <text x="290" y="140" font-family="DejaVu Sans, Noto Sans, sans-serif" font-weight="bold" font-size="42" fill="#ffffff">amneziawg-dkms-el10</text>
+  <text x="292" y="184" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="18" fill="#d6defc">the AmneziaWG kernel module on RHEL, Rocky and Alma 10</text>
+  <text x="292" y="226" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="16" letter-spacing="1" fill="#93a4dd">DKMS  ·  RHEL 10  ·  Rocky Linux 10  ·  AlmaLinux 10</text>
+  <g transform="translate(910,58)">
+    <rect width="320" height="204" rx="16" fill="#0d1330" stroke="#8fb4ff" stroke-opacity="0.55" stroke-width="2"/>
+    <circle cx="24" cy="24" r="6" fill="#ff5f57"/><circle cx="44" cy="24" r="6" fill="#febc2e"/><circle cx="64" cy="24" r="6" fill="#28c840"/>
+    <g font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" font-size="15">
+      <text x="20" y="68" fill="#d6defc">$ sudo ./install-el10.sh</text>
+      <text x="20" y="100" fill="#93a4dd">==&gt; fetching pinned tag</text>
+      <text x="20" y="128" fill="#93a4dd">==&gt; patched 6 compat blocks</text>
+      <text x="20" y="156" fill="#5eead4">==&gt; installed for el10_3</text>
+      <text x="20" y="184" fill="#5eead4">==&gt; module loaded</text>
+    </g>
+  </g>
+</svg>

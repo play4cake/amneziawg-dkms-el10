@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b0f1f"/><stop offset="0.6" stop-color="#141b3d"/><stop offset="1" stop-color="#1d2a5c"/></linearGradient>
+    <linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fb4ff"/><stop offset="1" stop-color="#5b6cff"/></linearGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5eead4"/><stop offset="1" stop-color="#10b981"/></linearGradient>
+    <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="20" cy="20" r="1.2" fill="#b7c6ff"/></pattern>
+  </defs>
+  <rect width="1280" height="640" fill="url(#bg)"/><rect width="1280" height="640" fill="url(#dots)" opacity="0.12"/>
+  <g transform="translate(90,60)">
+    <path d="M128 22 L216 56 V124 C216 180 180 214 128 236 C76 214 40 180 40 124 V56 Z" fill="#111733" stroke="url(#a)" stroke-width="14" stroke-linejoin="round"/>
+    <g fill="none" stroke="url(#b)" stroke-width="11" stroke-linecap="round"><path d="M78 158 C78 116 100 92 128 92 C156 92 178 116 178 158"/><path d="M100 158 C100 130 112 116 128 116 C144 116 156 130 156 158"/></g>
+    <rect x="112" y="146" width="32" height="32" rx="6" fill="#111733" stroke="#8fb4ff" stroke-width="6"/>
+    <g stroke="#8fb4ff" stroke-width="5" stroke-linecap="round"><path d="M120 186 v8 M136 186 v8 M120 138 v-8 M136 138 v-8"/></g>
+  </g>
+  <text x="380" y="170" font-family="DejaVu Sans, Noto Sans, sans-serif" font-weight="bold" font-size="66" fill="#ffffff">amneziawg-dkms-el10</text>
+  <text x="384" y="226" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="28" fill="#d6defc">the AmneziaWG kernel module on RHEL, Rocky and Alma 10</text>
+  <g transform="translate(90,320)">
+    <rect width="500" height="250" rx="16" fill="#0d1330" stroke="#8fb4ff" stroke-opacity="0.55" stroke-width="2"/>
+    <g font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" font-size="20">
+      <text x="28" y="48" fill="#93a4dd">kernel 6.12, APIs from 6.15–6.18</text>
+      <text x="28" y="84" fill="#5eead4">✓ timer_container_of</text>
+      <text x="28" y="112" fill="#5eead4">✓ struct sockaddr_inet</text>
+      <text x="28" y="140" fill="#5eead4">✓ netif_threaded_enable</text>
+      <text x="28" y="168" fill="#5eead4">✓ rtnl_newlink_params</text>
+      <text x="28" y="196" fill="#5eead4">✓ WQ_PERCPU</text>
+      <text x="28" y="224" fill="#5eead4">✓ struct chacha_state</text>
+    </g>
+  </g>
+  <g transform="translate(640,320)">
+    <rect width="550" height="250" rx="16" fill="#0d1330" stroke="#8fb4ff" stroke-opacity="0.55" stroke-width="2"/>
+    <circle cx="26" cy="26" r="7" fill="#ff5f57"/><circle cx="50" cy="26" r="7" fill="#febc2e"/><circle cx="74" cy="26" r="7" fill="#28c840"/>
+    <g font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" font-size="20">
+      <text x="28" y="80" fill="#d6defc">$ sudo ./install-el10.sh</text>
+      <text x="28" y="116" fill="#93a4dd">==&gt; fetching pinned tag</text>
+      <text x="28" y="148" fill="#93a4dd">==&gt; patched 6 compat blocks</text>
+      <text x="28" y="180" fill="#5eead4">==&gt; installed, DKMS keeps it</text>
+      <text x="28" y="212" fill="#5eead4">==&gt; module loaded</text>
+    </g>
+  </g>
+  <text x="640" y="616" text-anchor="middle" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="22" letter-spacing="1" fill="#93a4dd">DKMS  ·  RHEL 10  ·  Rocky Linux 10  ·  AlmaLinux 10  ·  CentOS Stream 10</text>
+</svg>
