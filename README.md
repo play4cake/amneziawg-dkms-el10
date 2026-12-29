@@ -3,13 +3,13 @@
 <p align="center"><a href="#english">🇬🇧 English</a> · <a href="#russian">🇷🇺 Русский</a></p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/RHEL-10-EE0000?logo=redhat&logoColor=white" alt="RHEL 10">
-  <img src="https://img.shields.io/badge/Rocky%20Linux-10-10B981?logo=rockylinux&logoColor=white" alt="Rocky Linux 10">
-  <img src="https://img.shields.io/badge/AlmaLinux-10-0F4266?logo=almalinux&logoColor=white" alt="AlmaLinux 10">
-  <img src="https://img.shields.io/badge/AmneziaWG-kernel%20module-5B6CFF" alt="AmneziaWG">
-  <img src="https://img.shields.io/badge/DKMS-ready-30d475?logo=linux&logoColor=white" alt="DKMS">
-  <img src="https://img.shields.io/badge/python-3.9+-3776AB?logo=python&logoColor=white" alt="python 3.9+">
-  <img src="https://img.shields.io/badge/license-MIT-lightgrey" alt="MIT">
+  <a href="https://github.com/play4cake/amneziawg-dkms-el10/releases"><img src="https://img.shields.io/github/v/tag/play4cake/amneziawg-dkms-el10?label=release&amp;style=flat-square&amp;color=7cc4ff&amp;labelColor=231b4a" alt="Release"></a>
+  <a href="https://github.com/play4cake/amneziawg-dkms-el10/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/play4cake/amneziawg-dkms-el10/ci.yml?branch=main&amp;label=CI&amp;style=flat-square&amp;labelColor=231b4a" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/play4cake/amneziawg-dkms-el10?style=flat-square&amp;color=a99be0&amp;labelColor=231b4a" alt="License: MIT"></a>
+  <img src="docs/badges/el10.svg" alt="RHEL, Rocky Linux, AlmaLinux and CentOS Stream 10">
+  <img src="docs/badges/kernel-module.svg" alt="AmneziaWG kernel module">
+  <img src="docs/badges/dkms.svg" alt="DKMS: built again for every new kernel">
+  <img src="docs/badges/python.svg" alt="Python 3.9+, standard library only">
 </p>
 
 <a id="contents"></a>
@@ -37,6 +37,8 @@ The [AmneziaWG kernel module](https://github.com/amnezia-vpn/amneziawg-linux-ker
 
 Why bother with the kernel module? Without it, `awg-quick` falls back to `amneziawg-go`, and every tunnel becomes a separate process. On one 2 GB VPN server, 29 tunnels took about 840 MB of RAM. With the kernel module the same tunnels take almost nothing.
 
+<p align="center"><img src="docs/memory.png" alt="29 tunnels: amneziawg-go runs 29 processes and takes about 840 MB of RAM, the kernel module takes almost nothing" width="90%"></p>
+
 <a id="en-why"></a>
 ## 🔍 Why the build fails
 
@@ -58,6 +60,8 @@ The 10.0–10.2 columns come from upstream pull request #258. The 10.3 column wa
 The set changes from one minor release to the next, so a `RHEL_MAJOR == 10` switch is wrong: it fixes 10.3 and breaks 10.0. `el10-compat-patch.py` makes the build look at the kernel headers instead. Upstream already does the same for `crypto_memneq` and `addr_gen_mode`.
 
 The first five checks give the same `compat.h` as upstream pull request [#258](https://github.com/amnezia-vpn/amneziawg-linux-kernel-module/pull/258), still open in December 2026. The `struct chacha_state` check is extra: that pull request does not cover it. Once upstream ships EL10 support in a release, you no longer need this repo.
+
+<p align="center"><img src="docs/why-it-fails.png" alt="Before: compat.h looks at the version number and declares struct sockaddr_inet again. After: the build looks into the kernel headers. Below: six APIs by release" width="100%"></p>
 
 <a id="en-what-you-need"></a>
 ## 📦 What you need
@@ -83,6 +87,10 @@ The installer:
 3. applies the patch and copies the source to `/usr/src/amneziawg-<version>`;
 4. builds and installs the module for the running kernel with DKMS;
 5. writes `/etc/modules-load.d/amneziawg.conf` and loads the module.
+
+<p align="center"><img src="docs/how-it-works.png" alt="Five steps of the installer, what happens with a new kernel, what to check if a build fails, the checks of the script" width="100%"></p>
+
+<p align="center"><img src="docs/terminal-install.svg" alt="Animated terminal: install-el10.sh, dkms status, a second run" width="95%"><br><sub>Example. A still frame: <a href="docs/terminal-install.png">terminal-install.png</a></sub></p>
 
 Check the result:
 
@@ -163,6 +171,8 @@ Tested on Rocky Linux 10.3, AlmaLinux 10.3 and CentOS Stream 10. CI builds the m
 
 To run the checks yourself: `python3 -m unittest discover -s tests` for the patch and the installer's input checks, and `tests/build-in-container.sh <image>` to build the module in an EL10 container. It needs podman or docker; rootless podman is enough.
 
+<p align="center"><img src="docs/terminal-build-test.png" alt="Terminal: in Rocky Linux 10.3, AlmaLinux 10.3 and CentOS Stream 10 containers the upstream source fails to build, the patched one builds" width="95%"><br><sub>Output of <code>tests/build-in-container.sh</code>, December 2026</sub></p>
+
 <a id="en-license"></a>
 ## 📄 License
 
@@ -180,6 +190,8 @@ To run the checks yourself: `python3 -m unittest discover -s tests` for the patc
 
 Зачем модуль ядра? Без него `awg-quick` берёт `amneziawg-go`, и каждый туннель становится отдельным процессом. На VPN-сервере с 2 ГБ памяти 29 туннелей занимали около 840 МБ. С модулем ядра те же туннели почти не занимают памяти.
 
+<p align="center"><img src="docs/memory.png" alt="29 туннелей: amneziawg-go — это 29 процессов и около 840 МБ памяти, модуль ядра почти не занимает памяти" width="90%"></p>
+
 <a id="ru-why"></a>
 ## 🔍 Почему сборка падает
 
@@ -190,6 +202,8 @@ To run the checks yourself: `python3 -m unittest discover -s tests` for the patc
 Набор меняется от выпуска к выпуску, поэтому переключатель «`RHEL_MAJOR == 10`» не годится: 10.3 он чинит, а 10.0 ломает. `el10-compat-patch.py` заставляет сборку проверять заголовки ядра. Апстрим уже делает так для `crypto_memneq` и `addr_gen_mode`.
 
 Первые пять проверок дают тот же `compat.h`, что запрос [#258](https://github.com/amnezia-vpn/amneziawg-linux-kernel-module/pull/258) в апстриме. На декабрь 2026 он не принят. Проверка `struct chacha_state` добавлена сверх него: её в том запросе нет. Когда поддержка EL10 выйдет в релизе апстрима, этот репозиторий больше не нужен.
+
+<p align="center"><img src="docs/why-it-fails.png" alt="До: compat.h смотрит на номер версии и объявляет struct sockaddr_inet второй раз. После: сборка смотрит в заголовки ядра. Ниже: шесть функций по выпускам" width="100%"><br><sub>Схема (подписи на английском), внизу — таблица функций по выпускам</sub></p>
 
 <a id="ru-what-you-need"></a>
 ## 📦 Что нужно
@@ -215,6 +229,10 @@ sudo ./install-el10.sh
 3. применяет патч и копирует исходники в `/usr/src/amneziawg-<версия>`;
 4. собирает и ставит модуль под текущее ядро через DKMS;
 5. прописывает автозагрузку в `/etc/modules-load.d/amneziawg.conf` и загружает модуль.
+
+<p align="center"><img src="docs/how-it-works.png" alt="Пять шагов установщика, что происходит с новым ядром, что смотреть при сбое сборки, проверки скрипта" width="100%"></p>
+
+<p align="center"><img src="docs/terminal-install.svg" alt="Анимированный терминал: install-el10.sh, dkms status, повторный запуск" width="95%"><br><sub>Пример. Статичный кадр: <a href="docs/terminal-install.png">terminal-install.png</a></sub></p>
 
 Проверка: `dkms status amneziawg` и `lsmod | grep amneziawg`.
 
@@ -280,6 +298,8 @@ DKMS сам собирает модуль под новое ядро из про
 Проверено на Rocky Linux 10.3, AlmaLinux 10.3 и CentOS Stream 10. CI собирает модуль под все три при каждом изменении и раз в неделю, чтобы заметить новые ядра.
 
 Запустить проверки самому: `python3 -m unittest discover -s tests` проверяет патч и разбор параметров установщика, а `tests/build-in-container.sh <образ>` собирает модуль в контейнере EL10. Нужен podman или docker, хватит podman без root.
+
+<p align="center"><img src="docs/terminal-build-test.png" alt="Терминал: в контейнерах Rocky Linux 10.3, AlmaLinux 10.3 и CentOS Stream 10 исходники апстрима не собираются, с патчем собираются" width="95%"><br><sub>Вывод <code>tests/build-in-container.sh</code>, декабрь 2026</sub></p>
 
 <a id="ru-license"></a>
 ## 📄 Лицензия

@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="650" viewBox="0 0 1280 650">
+<!-- Steps, paths and checks are from install-el10.sh 1.0.0 -->
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b0f1f"/><stop offset="0.6" stop-color="#141b3d"/><stop offset="1" stop-color="#1d2a5c"/></linearGradient>
+<linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#20295a"/><stop offset="1" stop-color="#181f46"/></linearGradient>
+<linearGradient id="blk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#28336c"/><stop offset="1" stop-color="#20295a"/></linearGradient>
+<linearGradient id="bar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#253066"/><stop offset="1" stop-color="#1c2550"/></linearGradient>
+<linearGradient id="hdr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8fb4ff"/><stop offset="1" stop-color="#5b6cff"/></linearGradient>
+<pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="20" cy="20" r="1.2" fill="#8fb4ff" opacity="0.12"/></pattern>
+<filter id="sh" x="-10%" y="-10%" width="120%" height="125%"><feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#000000" flood-opacity="0.45"/></filter>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#5ee6a0"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#ff6f7d"/></marker><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#ffb84d"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#7cc4ff"/></marker><marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#c49bff"/></marker><marker id="ay" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#ffe08a"/></marker>
+</defs>
+<rect width="1280" height="650" rx="16" fill="url(#bg)"/><rect width="1280" height="650" rx="16" fill="url(#dots)"/>
+<g font-family="DejaVu Sans, Noto Sans, sans-serif">
+<text x="40" y="48" font-size="26" font-weight="bold" fill="#ffffff">What install-el10.sh does</text>
+<rect x="40" y="58" width="120" height="3" rx="1.5" fill="url(#hdr)"/>
+<text x="40" y="84" font-size="14" fill="#93a0dc">one run installs the module, DKMS builds it again for every new kernel</text>
+<rect x="30" y="116" width="228" height="190" rx="13" fill="url(#card)" stroke="#7cc4ff" stroke-opacity="0.8" filter="url(#sh)"/>
+<text x="50" y="147" font-size="17" font-weight="bold" fill="#ffffff"><tspan font-family="Noto Color Emoji, sans-serif">📦</tspan> Packages</text>
+<text x="50" y="176" font-size="12" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#ffe08a">dnf</text>
+<text x="50" y="204" font-size="13" fill="#cdd6fa">kernel-devel for</text>
+<text x="50" y="224" font-size="13" fill="#cdd6fa">this kernel, dkms,</text>
+<text x="50" y="244" font-size="13" fill="#cdd6fa">gcc, make, git</text>
+<circle cx="234" cy="140" r="11" fill="#7cc4ff"/>
+<text x="234" y="144.5" font-size="12" font-weight="bold" text-anchor="middle" fill="#14122b">1</text>
+<path d="M260 211 L277 211" fill="none" stroke="#7cc4ff" stroke-width="2.4" marker-end="url(#ab)"/>
+<rect x="278" y="116" width="228" height="190" rx="13" fill="url(#card)" stroke="#ffb84d" stroke-opacity="0.8" filter="url(#sh)"/>
+<text x="298" y="147" font-size="17" font-weight="bold" fill="#ffffff"><tspan font-family="Noto Color Emoji, sans-serif">📌</tspan> Source</text>
+<text x="298" y="176" font-size="12" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#ffe08a">git clone</text>
+<text x="298" y="204" font-size="13" fill="#cdd6fa">a pinned tag; the</text>
+<text x="298" y="224" font-size="13" fill="#cdd6fa">commit must match,</text>
+<text x="298" y="244" font-size="13" fill="#cdd6fa">or it stops</text>
+<circle cx="482" cy="140" r="11" fill="#ffb84d"/>
+<text x="482" y="144.5" font-size="12" font-weight="bold" text-anchor="middle" fill="#14122b">2</text>
+<path d="M508 211 L525 211" fill="none" stroke="#ffb84d" stroke-width="2.4" marker-end="url(#ao)"/>
+<rect x="526" y="116" width="228" height="190" rx="13" fill="url(#card)" stroke="#c49bff" stroke-opacity="0.8" filter="url(#sh)"/>
+<text x="546" y="147" font-size="17" font-weight="bold" fill="#ffffff"><tspan font-family="Noto Color Emoji, sans-serif">🔧</tspan> Patch</text>
+<text x="546" y="176" font-size="12" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#ffe08a">el10-compat-patch.py</text>
+<text x="546" y="204" font-size="13" fill="#cdd6fa">six header checks;</text>
+<text x="546" y="224" font-size="13" fill="#cdd6fa">all changes apply</text>
+<text x="546" y="244" font-size="13" fill="#cdd6fa">or none</text>
+<circle cx="730" cy="140" r="11" fill="#c49bff"/>
+<text x="730" y="144.5" font-size="12" font-weight="bold" text-anchor="middle" fill="#14122b">3</text>
+<path d="M756 211 L773 211" fill="none" stroke="#c49bff" stroke-width="2.4" marker-end="url(#ap)"/>
+<rect x="774" y="116" width="228" height="190" rx="13" fill="url(#card)" stroke="#5ee6a0" stroke-opacity="0.8" filter="url(#sh)"/>
+<text x="794" y="147" font-size="17" font-weight="bold" fill="#ffffff"><tspan font-family="Noto Color Emoji, sans-serif">⚙️</tspan> Build</text>
+<text x="794" y="176" font-size="12" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#ffe08a">dkms build + install</text>
+<text x="794" y="204" font-size="13" fill="#cdd6fa">for the running</text>
+<text x="794" y="224" font-size="13" fill="#cdd6fa">kernel, takes a</text>
+<text x="794" y="244" font-size="13" fill="#cdd6fa">few minutes</text>
+<circle cx="978" cy="140" r="11" fill="#5ee6a0"/>
+<text x="978" y="144.5" font-size="12" font-weight="bold" text-anchor="middle" fill="#14122b">4</text>
+<path d="M1004 211 L1021 211" fill="none" stroke="#5ee6a0" stroke-width="2.4" marker-end="url(#ag)"/>
+<rect x="1022" y="116" width="228" height="190" rx="13" fill="url(#card)" stroke="#7cc4ff" stroke-opacity="0.8" filter="url(#sh)"/>
+<text x="1042" y="147" font-size="17" font-weight="bold" fill="#ffffff"><tspan font-family="Noto Color Emoji, sans-serif">🚀</tspan> Load</text>
+<text x="1042" y="176" font-size="12" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#ffe08a">modprobe amneziawg</text>
+<text x="1042" y="204" font-size="13" fill="#cdd6fa">autoload file in</text>
+<text x="1042" y="224" font-size="13" fill="#cdd6fa">/etc/modules-load.d</text>
+<circle cx="1226" cy="140" r="11" fill="#7cc4ff"/>
+<text x="1226" y="144.5" font-size="12" font-weight="bold" text-anchor="middle" fill="#14122b">5</text>
+<rect x="30" y="336" width="600" height="130" rx="13" fill="url(#card)" stroke="#5ee6a0" stroke-opacity="0.8" filter="url(#sh)"/>
+<text x="50" y="367" font-size="16" font-weight="bold" fill="#ffffff"><tspan font-family="Noto Color Emoji, sans-serif">🔄</tspan> Every new kernel</text>
+<text x="50" y="396" font-size="12.5" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#ffe08a">/usr/src/amneziawg-3.1.20261113</text>
+<text x="50" y="419" font-size="13" fill="#cdd6fa">DKMS keeps the patched source here and builds the module by itself.</text>
+<text x="50" y="441" font-size="13" fill="#cdd6fa">Run the script again only for a new version or a failed build.</text>
+<rect x="650" y="336" width="600" height="130" rx="13" fill="url(#card)" stroke="#ffb84d" stroke-opacity="0.8" filter="url(#sh)"/>
+<text x="670" y="367" font-size="16" font-weight="bold" fill="#ffffff"><tspan font-family="Noto Color Emoji, sans-serif">⚠️</tspan> If a build fails</text>
+<text x="670" y="396" font-size="13" fill="#cdd6fa">awg-quick quietly goes back to amneziawg-go: the VPN works,</text>
+<text x="670" y="417" font-size="13" fill="#cdd6fa">memory use grows. Check it:</text>
+<text x="670" y="441" font-size="12.5" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#ffe08a">dkms status amneziawg ; pidof amneziawg-go</text>
+<text x="40" y="508" font-size="16" font-weight="bold" fill="#ffffff">What the script checks</text>
+<rect x="30" y="528" width="296" height="62" rx="10" fill="url(#blk)" stroke="#3f4c8f"/>
+<circle cx="54" cy="559.0" r="15" fill="#7cc4ff" fill-opacity="0.22"/>
+<text x="54" y="565.0" font-size="16" text-anchor="middle" fill="#cdd6fa"><tspan font-family="Noto Color Emoji, sans-serif">🌐</tspan></text>
+<text x="78" y="555.0" font-size="14.5" font-weight="bold" fill="#ffffff">https only</text>
+<text x="78" y="573.0" font-size="12.5" fill="#cdd6fa">no curl | sh, the URL is checked</text>
+<rect x="338" y="528" width="296" height="62" rx="10" fill="url(#blk)" stroke="#3f4c8f"/>
+<circle cx="362" cy="559.0" r="15" fill="#c49bff" fill-opacity="0.22"/>
+<text x="362" y="565.0" font-size="16" text-anchor="middle" fill="#cdd6fa"><tspan font-family="Noto Color Emoji, sans-serif">🧾</tspan></text>
+<text x="386" y="555.0" font-size="14.5" font-weight="bold" fill="#ffffff">Strict patterns</text>
+<text x="386" y="573.0" font-size="12.5" fill="#cdd6fa">tag, commit and URL</text>
+<rect x="646" y="528" width="296" height="62" rx="10" fill="url(#blk)" stroke="#3f4c8f"/>
+<circle cx="670" cy="559.0" r="15" fill="#ffb84d" fill-opacity="0.22"/>
+<text x="670" y="565.0" font-size="16" text-anchor="middle" fill="#cdd6fa"><tspan font-family="Noto Color Emoji, sans-serif">🔒</tspan></text>
+<text x="694" y="555.0" font-size="14.5" font-weight="bold" fill="#ffffff">One run at a time</text>
+<text x="694" y="573.0" font-size="12.5" fill="#cdd6fa">a lock file in /run</text>
+<rect x="954" y="528" width="296" height="62" rx="10" fill="url(#blk)" stroke="#3f4c8f"/>
+<circle cx="978" cy="559.0" r="15" fill="#5ee6a0" fill-opacity="0.22"/>
+<text x="978" y="565.0" font-size="16" text-anchor="middle" fill="#cdd6fa"><tspan font-family="Noto Color Emoji, sans-serif">🏷️</tspan></text>
+<text x="1002" y="555.0" font-size="14.5" font-weight="bold" fill="#ffffff">Known source only</text>
+<text x="1002" y="573.0" font-size="12.5" fill="#cdd6fa">/usr/src from the same commit</text>
+<text x="40" y="624" font-size="12.5" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#93a0dc">--rebuild   --reinstall   --uninstall   --no-autoload   --force</text>
+</g>
+</svg>
