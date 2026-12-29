@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="407" viewBox="0 0 1040 407">
+<!-- Animated terminal: messages of install-el10.sh 1.0.0, long lines wrapped; cycle 16 s, reduced motion = everything at once -->
+<style>.s{animation-duration:16s;animation-timing-function:steps(1,end);animation-iteration-count:infinite;animation-fill-mode:both}.s0{animation-name:k0}.s1{animation-name:k1}.s2{animation-name:k2}.s3{animation-name:k3}.s4{animation-name:k4}.s5{animation-name:k5}.s6{animation-name:k6}.s7{animation-name:k7}.s8{animation-name:k8}.s9{animation-name:k9}.s10{animation-name:k10}@keyframes k0{0%{opacity:0}2%{opacity:1}97%{opacity:0}}@keyframes k1{0%{opacity:0}10%{opacity:1}97%{opacity:0}}@keyframes k2{0%{opacity:0}18%{opacity:1}97%{opacity:0}}@keyframes k3{0%{opacity:0}25%{opacity:1}97%{opacity:0}}@keyframes k4{0%{opacity:0}33%{opacity:1}97%{opacity:0}}@keyframes k5{0%{opacity:0}41%{opacity:1}97%{opacity:0}}@keyframes k6{0%{opacity:0}49%{opacity:1}97%{opacity:0}}@keyframes k7{0%{opacity:0}57%{opacity:1}97%{opacity:0}}@keyframes k8{0%{opacity:0}64%{opacity:1}97%{opacity:0}}@keyframes k9{0%{opacity:0}72%{opacity:1}97%{opacity:0}}@keyframes k10{0%{opacity:0}80%{opacity:1}97%{opacity:0}}@media (prefers-reduced-motion:reduce){.s{animation:none!important;opacity:1!important}}</style>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b0f1f"/><stop offset="0.6" stop-color="#141b3d"/><stop offset="1" stop-color="#1d2a5c"/></linearGradient>
+<linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#20295a"/><stop offset="1" stop-color="#181f46"/></linearGradient>
+<linearGradient id="blk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#28336c"/><stop offset="1" stop-color="#20295a"/></linearGradient>
+<linearGradient id="bar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#253066"/><stop offset="1" stop-color="#1c2550"/></linearGradient>
+<linearGradient id="hdr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8fb4ff"/><stop offset="1" stop-color="#5b6cff"/></linearGradient>
+<pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="20" cy="20" r="1.2" fill="#8fb4ff" opacity="0.12"/></pattern>
+<filter id="sh" x="-10%" y="-10%" width="120%" height="125%"><feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#000000" flood-opacity="0.45"/></filter>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#5ee6a0"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#ff6f7d"/></marker><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#ffb84d"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#7cc4ff"/></marker><marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#c49bff"/></marker><marker id="ay" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#ffe08a"/></marker>
+</defs>
+<rect width="1040" height="407" rx="16" fill="url(#bg)"/><rect width="1040" height="407" rx="16" fill="url(#dots)"/>
+<g font-family="DejaVu Sans, Noto Sans, sans-serif">
+<rect x="12" y="12" width="1016" height="383" rx="12" fill="#090c19" stroke="#3f4c8f" filter="url(#sh)"/>
+<path d="M12 24 A12 12 0 0 1 24 12 H1016 A12 12 0 0 1 1028 24 V46 H12 Z" fill="url(#bar)"/><circle cx="34" cy="29" r="6" fill="#ff6f7d"/><circle cx="54" cy="29" r="6" fill="#ffb84d"/><circle cx="74" cy="29" r="6" fill="#5ee6a0"/>
+<text x="520.0" y="34" font-size="13" text-anchor="middle" fill="#cdd6fa">vpn-server — install the module on Rocky Linux 10.3</text>
+<g class="s s0">
+<text x="26" y="74" font-size="12.5" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#eef1ff"><tspan fill="#5ee6a0">$</tspan> sudo ./install-el10.sh</text>
+</g>
+<g class="s s1">
+<text x="26" y="93" font-size="12.5" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#eef1ff"><tspan fill="#7cc4ff">==&gt;</tspan> installing build dependencies</text>
+</g>
+<g class="s s2">
+<text x="26" y="112" font-size="12.5" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#eef1ff"><tspan fill="#7cc4ff">==&gt;</tspan> fetching v3.1.20261113-02</text>
+</g>
+<g class="s s3">
+<text x="26" y="131" font-size="12.5" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#eef1ff">patched <tspan fill="#5ee6a0">6</tspan> compat blocks: /tmp/tmp.ZoMATPpjiU/awg/src/compat</text>
+</g>
+<g class="s s4">
+<text x="26" y="150" font-size="12.5" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#eef1ff"><tspan fill="#7cc4ff">==&gt;</tspan> building amneziawg 3.1.20261113 for 6.12.0-264.29.1.el10_3.x86_64 (a few minutes)</text>
+</g>
+<g class="s s5">
+<text x="26" y="169" font-size="12.5" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#eef1ff"><tspan fill="#7cc4ff">==&gt;</tspan> <tspan fill="#5ee6a0">installed</tspan> amneziawg 3.1.20261113 for 6.12.0-264.29.1.el10_3.x86_64</text>
+<text x="26" y="188" font-size="12.5" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#eef1ff"><tspan fill="#7cc4ff">==&gt;</tspan> <tspan fill="#5ee6a0">module loaded:</tspan> amneziawg 3.1.20261113</text>
+</g>
+<g class="s s6">
+<text x="26" y="217" font-size="12.5" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#eef1ff"><tspan fill="#5ee6a0">$</tspan> dkms status amneziawg</text>
+</g>
+<g class="s s7">
+<text x="26" y="236" font-size="12.5" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#eef1ff">amneziawg/3.1.20261113, 6.12.0-264.29.1.el10_3.x86_64, x86_64: <tspan fill="#5ee6a0">installed</tspan></text>
+</g>
+<g class="s s8">
+<text x="26" y="265" font-size="12.5" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#eef1ff"><tspan fill="#5ee6a0">$</tspan> pidof amneziawg-go   <tspan fill="#93a0dc"># prints nothing: no tunnel runs as a process</tspan></text>
+</g>
+<g class="s s9">
+<text x="26" y="294" font-size="12.5" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#eef1ff"><tspan fill="#93a0dc"># a second run is safe</tspan></text>
+<text x="26" y="313" font-size="12.5" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#eef1ff"><tspan fill="#5ee6a0">$</tspan> sudo ./install-el10.sh</text>
+</g>
+<g class="s s10">
+<text x="26" y="332" font-size="12.5" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#eef1ff"><tspan fill="#7cc4ff">==&gt;</tspan> amneziawg 3.1.20261113 is already installed for 6.12.0-264.29.1.el10_3.x86_64 (--rebuild or</text>
+<text x="26" y="351" font-size="12.5" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#eef1ff">    --reinstall to build again)</text>
+<text x="26" y="370" font-size="12.5" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#eef1ff"><tspan fill="#7cc4ff">==&gt;</tspan> module loaded: amneziawg 3.1.20261113</text>
+</g>
+</g>
+</svg>

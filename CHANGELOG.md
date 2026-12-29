@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- README: diagrams, terminals and one row of badges; no code changes.
+
 ## 1.0.0 - 2026-12-19
 
 - `el10-compat-patch.py`: build-time detection of six APIs that RHEL 10 family kernels backport:

@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="760" viewBox="0 0 1280 760">
+<!-- Blocks and probes are from el10-compat-patch.py; the table is from README.md -->
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b0f1f"/><stop offset="0.6" stop-color="#141b3d"/><stop offset="1" stop-color="#1d2a5c"/></linearGradient>
+<linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#20295a"/><stop offset="1" stop-color="#181f46"/></linearGradient>
+<linearGradient id="blk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#28336c"/><stop offset="1" stop-color="#20295a"/></linearGradient>
+<linearGradient id="bar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#253066"/><stop offset="1" stop-color="#1c2550"/></linearGradient>
+<linearGradient id="hdr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8fb4ff"/><stop offset="1" stop-color="#5b6cff"/></linearGradient>
+<pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="20" cy="20" r="1.2" fill="#8fb4ff" opacity="0.12"/></pattern>
+<filter id="sh" x="-10%" y="-10%" width="120%" height="125%"><feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#000000" flood-opacity="0.45"/></filter>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#5ee6a0"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#ff6f7d"/></marker><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#ffb84d"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#7cc4ff"/></marker><marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#c49bff"/></marker><marker id="ay" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#ffe08a"/></marker>
+</defs>
+<rect width="1280" height="760" rx="16" fill="url(#bg)"/><rect width="1280" height="760" rx="16" fill="url(#dots)"/>
+<g font-family="DejaVu Sans, Noto Sans, sans-serif">
+<text x="40" y="48" font-size="26" font-weight="bold" fill="#ffffff">Why the build fails, and what the patch changes</text>
+<rect x="40" y="58" width="120" height="3" rx="1.5" fill="url(#hdr)"/>
+<text x="40" y="84" font-size="14" fill="#93a0dc">EL10 kernels say 6.12, but carry APIs from 6.15–6.18: the version number alone gives a wrong answer</text>
+<rect x="30" y="108" width="600" height="300" rx="13" fill="url(#card)" stroke="#ff6f7d" stroke-opacity="0.8" filter="url(#sh)"/>
+<text x="50" y="139" font-size="17" font-weight="bold" fill="#ffffff"><tspan font-family="Noto Color Emoji, sans-serif">❌</tspan> Before: only the version number</text>
+<text x="50" y="159" font-size="12.5" fill="#93a0dc">compat.h of the module</text>
+<rect x="46" y="176" width="568" height="73" rx="9" fill="#090c19" stroke="#ff6f7d" stroke-opacity="0.6"/>
+<text x="60" y="199" font-size="12" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#eef1ff"><tspan fill="#c49bff">#if</tspan> LINUX_VERSION_CODE &lt; KERNEL_VERSION(6, 17, 0)</text>
+<text x="60" y="218" font-size="12" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#eef1ff"><tspan fill="#c49bff">#include</tspan> &lt;linux/in6.h&gt;</text>
+<text x="60" y="237" font-size="12" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#eef1ff"><tspan fill="#7cc4ff">struct sockaddr_inet</tspan> {</text>
+<text x="50" y="274" font-size="13" fill="#cdd6fa">6.12 &lt; 6.17, so the module declares the struct …</text>
+<text x="50" y="296" font-size="13" fill="#cdd6fa">… but linux/in6.h of the EL10 kernel already has it:</text>
+<rect x="46" y="312" width="568" height="35" rx="9" fill="#090c19" stroke="#ff6f7d" stroke-opacity="0.6"/>
+<text x="60" y="335" font-size="12" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#eef1ff"><tspan fill="#ff6f7d">error:</tspan> redefinition of 'struct sockaddr_inet'</text>
+<text x="50" y="376" font-size="12.5" fill="#ffb84d">WQ_PERCPU is worse: it builds, but #define WQ_PERCPU 0</text>
+<text x="50" y="394" font-size="12.5" fill="#ffb84d">silently replaces the real flag.</text>
+<rect x="650" y="108" width="600" height="300" rx="13" fill="url(#card)" stroke="#5ee6a0" stroke-opacity="0.8" filter="url(#sh)"/>
+<text x="670" y="139" font-size="17" font-weight="bold" fill="#ffffff"><tspan font-family="Noto Color Emoji, sans-serif">✅</tspan> After: look into the kernel headers</text>
+<text x="670" y="159" font-size="12.5" fill="#93a0dc">compat/Kbuild.include + compat.h</text>
+<rect x="666" y="176" width="568" height="54" rx="9" fill="#090c19" stroke="#5ee6a0" stroke-opacity="0.6"/>
+<text x="680" y="199" font-size="12" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#eef1ff">grep -s -F "struct sockaddr_inet {" include/linux/in6.h</text>
+<text x="680" y="218" font-size="12" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#eef1ff"><tspan fill="#93a0dc"># found →</tspan> ccflags-y += <tspan fill="#5ee6a0">-DCOMPAT_HAS_SOCKADDR_INET</tspan></text>
+<rect x="666" y="248" width="568" height="54" rx="9" fill="#090c19" stroke="#5ee6a0" stroke-opacity="0.6"/>
+<text x="680" y="271" font-size="12" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#eef1ff"><tspan fill="#c49bff">#if</tspan> LINUX_VERSION_CODE &lt; KERNEL_VERSION(6, 17, 0) \</text>
+<text x="680" y="290" font-size="12" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#eef1ff">    &amp;&amp; <tspan fill="#5ee6a0">!defined(COMPAT_HAS_SOCKADDR_INET)</tspan></text>
+<text x="670" y="326" font-size="13" fill="#cdd6fa">The API is there → the module uses it.</text>
+<text x="670" y="348" font-size="13" fill="#cdd6fa">It is not there → the old replacement stays.</text>
+<text x="670" y="376" font-size="12.5" fill="#93a0dc">On a mainline kernel nothing changes: the version check still</text>
+<text x="670" y="394" font-size="12.5" fill="#93a0dc">decides first.</text>
+<rect x="30" y="428" width="1220" height="304" rx="13" fill="url(#card)" stroke="#8fb4ff" stroke-opacity="0.8" filter="url(#sh)"/>
+<text x="50" y="459" font-size="16" font-weight="bold" fill="#ffffff">Six APIs, a different set in every release</text>
+<text x="480" y="486" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#93a0dc">mainline</text>
+<text x="640" y="486" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#93a0dc">RHEL 10.0 / 10.1</text>
+<text x="810" y="486" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#93a0dc">RHEL 10.2</text>
+<text x="960" y="486" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#93a0dc">10.3</text>
+<text x="1130" y="486" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#93a0dc">CentOS Stream 10</text>
+<path d="M44 498 H1236" stroke="#3f4c8f"/>
+<text x="52" y="522" font-size="13.5" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#ffe08a">timer_container_of</text>
+<text x="480" y="522" font-size="13" text-anchor="middle" fill="#cdd6fa">6.16</text>
+<rect x="588" y="504" width="104" height="25" rx="6" fill="#ffffff" fill-opacity="0.04"/>
+<text x="640" y="521" font-size="12.5" text-anchor="middle" fill="#93a0dc">–</text>
+<rect x="758" y="504" width="104" height="25" rx="6" fill="#5ee6a0" fill-opacity="0.24"/>
+<text x="810" y="521" font-size="12.5" text-anchor="middle" fill="#5ee6a0">✔ has it</text>
+<rect x="908" y="504" width="104" height="25" rx="6" fill="#5ee6a0" fill-opacity="0.24"/>
+<text x="960" y="521" font-size="12.5" text-anchor="middle" fill="#5ee6a0">✔ has it</text>
+<rect x="1078" y="504" width="104" height="25" rx="6" fill="#5ee6a0" fill-opacity="0.24"/>
+<text x="1130" y="521" font-size="12.5" text-anchor="middle" fill="#5ee6a0">✔ has it</text>
+<path d="M44 535 H1236" stroke="#3f4c8f"/>
+<text x="52" y="559" font-size="13.5" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#ffe08a">netif_threaded_enable</text>
+<text x="480" y="559" font-size="13" text-anchor="middle" fill="#cdd6fa">6.17</text>
+<rect x="588" y="541" width="104" height="25" rx="6" fill="#ffffff" fill-opacity="0.04"/>
+<text x="640" y="558" font-size="12.5" text-anchor="middle" fill="#93a0dc">–</text>
+<rect x="758" y="541" width="104" height="25" rx="6" fill="#5ee6a0" fill-opacity="0.24"/>
+<text x="810" y="558" font-size="12.5" text-anchor="middle" fill="#5ee6a0">✔ has it</text>
+<rect x="908" y="541" width="104" height="25" rx="6" fill="#5ee6a0" fill-opacity="0.24"/>
+<text x="960" y="558" font-size="12.5" text-anchor="middle" fill="#5ee6a0">✔ has it</text>
+<rect x="1078" y="541" width="104" height="25" rx="6" fill="#5ee6a0" fill-opacity="0.24"/>
+<text x="1130" y="558" font-size="12.5" text-anchor="middle" fill="#5ee6a0">✔ has it</text>
+<path d="M44 572 H1236" stroke="#3f4c8f"/>
+<text x="52" y="596" font-size="13.5" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#ffe08a">WQ_PERCPU</text>
+<text x="480" y="596" font-size="13" text-anchor="middle" fill="#cdd6fa">6.18</text>
+<rect x="588" y="578" width="104" height="25" rx="6" fill="#ffffff" fill-opacity="0.04"/>
+<text x="640" y="595" font-size="12.5" text-anchor="middle" fill="#93a0dc">–</text>
+<rect x="758" y="578" width="104" height="25" rx="6" fill="#5ee6a0" fill-opacity="0.24"/>
+<text x="810" y="595" font-size="12.5" text-anchor="middle" fill="#5ee6a0">✔ has it</text>
+<rect x="908" y="578" width="104" height="25" rx="6" fill="#5ee6a0" fill-opacity="0.24"/>
+<text x="960" y="595" font-size="12.5" text-anchor="middle" fill="#5ee6a0">✔ has it</text>
+<rect x="1078" y="578" width="104" height="25" rx="6" fill="#5ee6a0" fill-opacity="0.24"/>
+<text x="1130" y="595" font-size="12.5" text-anchor="middle" fill="#5ee6a0">✔ has it</text>
+<path d="M44 609 H1236" stroke="#3f4c8f"/>
+<text x="52" y="633" font-size="13.5" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#ffe08a">struct sockaddr_inet</text>
+<text x="480" y="633" font-size="13" text-anchor="middle" fill="#cdd6fa">6.17</text>
+<rect x="588" y="615" width="104" height="25" rx="6" fill="#ffffff" fill-opacity="0.04"/>
+<text x="640" y="632" font-size="12.5" text-anchor="middle" fill="#93a0dc">–</text>
+<rect x="758" y="615" width="104" height="25" rx="6" fill="#ffffff" fill-opacity="0.04"/>
+<text x="810" y="632" font-size="12.5" text-anchor="middle" fill="#93a0dc">–</text>
+<rect x="908" y="615" width="104" height="25" rx="6" fill="#5ee6a0" fill-opacity="0.24"/>
+<text x="960" y="632" font-size="12.5" text-anchor="middle" fill="#5ee6a0">✔ has it</text>
+<rect x="1078" y="615" width="104" height="25" rx="6" fill="#5ee6a0" fill-opacity="0.24"/>
+<text x="1130" y="632" font-size="12.5" text-anchor="middle" fill="#5ee6a0">✔ has it</text>
+<path d="M44 646 H1236" stroke="#3f4c8f"/>
+<text x="52" y="670" font-size="13.5" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#ffe08a">struct rtnl_newlink_params</text>
+<text x="480" y="670" font-size="13" text-anchor="middle" fill="#cdd6fa">6.15</text>
+<rect x="588" y="652" width="104" height="25" rx="6" fill="#ffffff" fill-opacity="0.04"/>
+<text x="640" y="669" font-size="12.5" text-anchor="middle" fill="#93a0dc">–</text>
+<rect x="758" y="652" width="104" height="25" rx="6" fill="#ffffff" fill-opacity="0.04"/>
+<text x="810" y="669" font-size="12.5" text-anchor="middle" fill="#93a0dc">–</text>
+<rect x="908" y="652" width="104" height="25" rx="6" fill="#5ee6a0" fill-opacity="0.24"/>
+<text x="960" y="669" font-size="12.5" text-anchor="middle" fill="#5ee6a0">✔ has it</text>
+<rect x="1078" y="652" width="104" height="25" rx="6" fill="#5ee6a0" fill-opacity="0.24"/>
+<text x="1130" y="669" font-size="12.5" text-anchor="middle" fill="#5ee6a0">✔ has it</text>
+<path d="M44 683 H1236" stroke="#3f4c8f"/>
+<text x="52" y="707" font-size="13.5" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#ffe08a">struct chacha_state</text>
+<text x="480" y="707" font-size="13" text-anchor="middle" fill="#cdd6fa">6.16</text>
+<rect x="588" y="689" width="104" height="25" rx="6" fill="#ffffff" fill-opacity="0.04"/>
+<text x="640" y="706" font-size="12.5" text-anchor="middle" fill="#93a0dc">–</text>
+<rect x="758" y="689" width="104" height="25" rx="6" fill="#ffffff" fill-opacity="0.04"/>
+<text x="810" y="706" font-size="12.5" text-anchor="middle" fill="#93a0dc">–</text>
+<rect x="908" y="689" width="104" height="25" rx="6" fill="#ffffff" fill-opacity="0.04"/>
+<text x="960" y="706" font-size="12.5" text-anchor="middle" fill="#93a0dc">–</text>
+<rect x="1078" y="689" width="104" height="25" rx="6" fill="#5ee6a0" fill-opacity="0.24"/>
+<text x="1130" y="706" font-size="12.5" text-anchor="middle" fill="#5ee6a0">✔ has it</text>
+</g>
+</svg>

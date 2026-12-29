@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="400" viewBox="0 0 1180 400">
+<!-- Numbers from README.md -->
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b0f1f"/><stop offset="0.6" stop-color="#141b3d"/><stop offset="1" stop-color="#1d2a5c"/></linearGradient>
+<linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#20295a"/><stop offset="1" stop-color="#181f46"/></linearGradient>
+<linearGradient id="blk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#28336c"/><stop offset="1" stop-color="#20295a"/></linearGradient>
+<linearGradient id="bar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#253066"/><stop offset="1" stop-color="#1c2550"/></linearGradient>
+<linearGradient id="hdr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8fb4ff"/><stop offset="1" stop-color="#5b6cff"/></linearGradient>
+<pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="20" cy="20" r="1.2" fill="#8fb4ff" opacity="0.12"/></pattern>
+<filter id="sh" x="-10%" y="-10%" width="120%" height="125%"><feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#000000" flood-opacity="0.45"/></filter>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#5ee6a0"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#ff6f7d"/></marker><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#ffb84d"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#7cc4ff"/></marker><marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#c49bff"/></marker><marker id="ay" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#ffe08a"/></marker>
+</defs>
+<rect width="1180" height="400" rx="16" fill="url(#bg)"/><rect width="1180" height="400" rx="16" fill="url(#dots)"/>
+<g font-family="DejaVu Sans, Noto Sans, sans-serif">
+<text x="40" y="48" font-size="26" font-weight="bold" fill="#ffffff">Why the kernel module</text>
+<rect x="40" y="58" width="120" height="3" rx="1.5" fill="url(#hdr)"/>
+<text x="40" y="84" font-size="14" fill="#93a0dc">29 tunnels on one VPN server with 2 GB of RAM (the example from the README)</text>
+<rect x="30" y="108" width="550" height="250" rx="13" fill="url(#card)" stroke="#ffb84d" stroke-opacity="0.8" filter="url(#sh)"/>
+<text x="50" y="139" font-size="17" font-weight="bold" fill="#ffffff"><tspan font-family="Noto Color Emoji, sans-serif">🧮</tspan> amneziawg-go</text>
+<text x="50" y="159" font-size="12.5" fill="#93a0dc">a separate process for every tunnel</text>
+<rect x="50" y="178" width="43" height="22" rx="5" fill="#ffb84d" fill-opacity="0.75"/>
+<rect x="101" y="178" width="43" height="22" rx="5" fill="#ffb84d" fill-opacity="0.75"/>
+<rect x="152" y="178" width="43" height="22" rx="5" fill="#ffb84d" fill-opacity="0.75"/>
+<rect x="203" y="178" width="43" height="22" rx="5" fill="#ffb84d" fill-opacity="0.75"/>
+<rect x="254" y="178" width="43" height="22" rx="5" fill="#ffb84d" fill-opacity="0.75"/>
+<rect x="305" y="178" width="43" height="22" rx="5" fill="#ffb84d" fill-opacity="0.75"/>
+<rect x="356" y="178" width="43" height="22" rx="5" fill="#ffb84d" fill-opacity="0.75"/>
+<rect x="407" y="178" width="43" height="22" rx="5" fill="#ffb84d" fill-opacity="0.75"/>
+<rect x="458" y="178" width="43" height="22" rx="5" fill="#ffb84d" fill-opacity="0.75"/>
+<rect x="509" y="178" width="43" height="22" rx="5" fill="#ffb84d" fill-opacity="0.75"/>
+<rect x="50" y="208" width="43" height="22" rx="5" fill="#ffb84d" fill-opacity="0.75"/>
+<rect x="101" y="208" width="43" height="22" rx="5" fill="#ffb84d" fill-opacity="0.75"/>
+<rect x="152" y="208" width="43" height="22" rx="5" fill="#ffb84d" fill-opacity="0.75"/>
+<rect x="203" y="208" width="43" height="22" rx="5" fill="#ffb84d" fill-opacity="0.75"/>
+<rect x="254" y="208" width="43" height="22" rx="5" fill="#ffb84d" fill-opacity="0.75"/>
+<rect x="305" y="208" width="43" height="22" rx="5" fill="#ffb84d" fill-opacity="0.75"/>
+<rect x="356" y="208" width="43" height="22" rx="5" fill="#ffb84d" fill-opacity="0.75"/>
+<rect x="407" y="208" width="43" height="22" rx="5" fill="#ffb84d" fill-opacity="0.75"/>
+<rect x="458" y="208" width="43" height="22" rx="5" fill="#ffb84d" fill-opacity="0.75"/>
+<rect x="509" y="208" width="43" height="22" rx="5" fill="#ffb84d" fill-opacity="0.75"/>
+<rect x="50" y="238" width="43" height="22" rx="5" fill="#ffb84d" fill-opacity="0.75"/>
+<rect x="101" y="238" width="43" height="22" rx="5" fill="#ffb84d" fill-opacity="0.75"/>
+<rect x="152" y="238" width="43" height="22" rx="5" fill="#ffb84d" fill-opacity="0.75"/>
+<rect x="203" y="238" width="43" height="22" rx="5" fill="#ffb84d" fill-opacity="0.75"/>
+<rect x="254" y="238" width="43" height="22" rx="5" fill="#ffb84d" fill-opacity="0.75"/>
+<rect x="305" y="238" width="43" height="22" rx="5" fill="#ffb84d" fill-opacity="0.75"/>
+<rect x="356" y="238" width="43" height="22" rx="5" fill="#ffb84d" fill-opacity="0.75"/>
+<rect x="407" y="238" width="43" height="22" rx="5" fill="#ffb84d" fill-opacity="0.75"/>
+<rect x="458" y="238" width="43" height="22" rx="5" fill="#ffb84d" fill-opacity="0.75"/>
+<rect x="50" y="290" width="510" height="16" rx="8" fill="#090c19"/><rect x="50" y="290" width="209" height="16" rx="8" fill="#ffb84d"/>
+<text x="50" y="336" font-size="15" font-weight="bold" fill="#ffffff">about 840 MB of RAM of 2 GB</text>
+<rect x="600" y="108" width="550" height="250" rx="13" fill="url(#card)" stroke="#5ee6a0" stroke-opacity="0.8" filter="url(#sh)"/>
+<text x="620" y="139" font-size="17" font-weight="bold" fill="#ffffff"><tspan font-family="Noto Color Emoji, sans-serif">🛡️</tspan> kernel module</text>
+<text x="620" y="159" font-size="12.5" fill="#93a0dc">all tunnels inside the kernel, no processes</text>
+<rect x="620" y="178" width="510" height="82" rx="10" fill="#5ee6a0" fill-opacity="0.16" stroke="#5ee6a0" stroke-opacity="0.6"/>
+<text x="875" y="224" font-size="18" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" text-anchor="middle" fill="#5ee6a0">amneziawg.ko</text>
+<rect x="620" y="290" width="510" height="16" rx="8" fill="#090c19"/><rect x="620" y="290" width="10" height="16" rx="5" fill="#5ee6a0"/>
+<text x="620" y="336" font-size="15" font-weight="bold" fill="#ffffff">almost nothing</text>
+</g>
+</svg>

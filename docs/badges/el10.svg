@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="164" height="20" viewBox="0 0 164 20" role="img" aria-label="RHEL, Rocky Linux, AlmaLinux and CentOS Stream 10">
+  <title>RHEL, Rocky Linux, AlmaLinux and CentOS Stream 10</title>
+  <rect width="22" height="20" fill="#231b4a"/>
+  <rect x="22" width="142" height="20" fill="#c0392b"/>
+  <rect x="6.5" y="5.5" width="9" height="9" rx="1.5" fill="none" stroke="#ffffff" stroke-width="1.4"/><path d="M9 3 V5 M13 3 V5 M9 15 V17 M13 15 V17 M4 8 H6 M4 12 H6 M16 8 H18 M16 12 H18" stroke="#ffffff" stroke-width="1.2"/>
+  <text x="93" y="14" font-family="DejaVu Sans, Verdana, Noto Sans, sans-serif" font-size="11" fill="#ffffff" text-anchor="middle" textLength="128" lengthAdjust="spacingAndGlyphs">RHEL · Rocky · Alma 10</text>
+</svg>
