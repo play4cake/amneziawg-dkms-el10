@@ -3,6 +3,7 @@
 ## Unreleased
 
 - README: diagrams, terminals and one row of badges; no code changes.
+- README: the English and Russian parts have the same content, no comments inside code blocks.
 
 ## 1.0.0 - 2026-12-19
 
