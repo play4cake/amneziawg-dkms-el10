@@ -1,7 +1,10 @@
 #!/usr/bin/env bash
-# Runs inside an EL10 container (called by tests/build-in-container.sh): fetch the pinned upstream commit,
-# build it once as is and once patched against the container's kernel-devel. The patched build must succeed
-# without redefinition warnings; the unpatched result is only reported (older minors build either way).
+# EN: Runs inside an EL10 container (called by tests/build-in-container.sh): fetch the pinned upstream commit,
+#   build it once as is and once patched against the container's kernel-devel. The patched build must succeed
+#   without redefinition warnings; the unpatched result is only reported (older minors build either way).
+# RU: Работает внутри контейнера EL10 (запускает tests/build-in-container.sh): скачивает закреплённый коммит,
+#   собирает его один раз как есть и один раз с патчем, с kernel-devel контейнера. Сборка с патчем должна пройти
+#   без предупреждений о переопределении; результат без патча только выводится (старые минорные версии собираются и так).
 set -euo pipefail
 
 tag="$1"
@@ -20,7 +23,7 @@ got="$(git -C "$work/awg" rev-parse HEAD)"
 [ "$got" = "$commit" ] || { echo "error: $tag points to $got, expected $commit" >&2; exit 1; }
 cp -a "$work/awg" "$work/plain"
 
-build() {  # build <src dir> <log>
+build() {  # build <src dir> <log> · build <папка исходников> <журнал>
   make -C "$1" KERNELDIR="/usr/src/kernels/$kver" KERNELRELEASE="$kver" module >"$2" 2>&1
 }
 

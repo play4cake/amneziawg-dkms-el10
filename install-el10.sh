@@ -1,10 +1,16 @@
 #!/usr/bin/env bash
-# install-el10.sh - build and install the AmneziaWG kernel module with DKMS on a RHEL 10 family host
-# (RHEL, Rocky Linux, AlmaLinux, CentOS Stream 10), applying el10-compat-patch.py first.
+# EN: install-el10.sh - build and install the AmneziaWG kernel module with DKMS on a RHEL 10 family host
+#   (RHEL, Rocky Linux, AlmaLinux, CentOS Stream 10), applying el10-compat-patch.py first.
 #
-# The upstream source is fetched from a pinned tag and refused unless the tag points to the expected
-# commit. DKMS keeps the patched source in /usr/src/amneziawg-<version> and rebuilds the module for
-# every new kernel on its own; run this script again only to change the version or after a failed build.
+#   The upstream source is fetched from a pinned tag and refused unless the tag points to the expected
+#   commit. DKMS keeps the patched source in /usr/src/amneziawg-<version> and rebuilds the module for
+#   every new kernel on its own; run this script again only to change the version or after a failed build.
+# RU: install-el10.sh - собирает и ставит модуль ядра AmneziaWG через DKMS на системах семейства RHEL 10
+#   (RHEL, Rocky Linux, AlmaLinux, CentOS Stream 10), сначала применяя el10-compat-patch.py.
+#
+#   Исходники берутся с закреплённого тега и отклоняются, если тег указывает не на ожидаемый
+#   коммит. DKMS хранит исправленные исходники в /usr/src/amneziawg-<версия> и сам пересобирает модуль
+#   для каждого нового ядра; снова запускать скрипт нужно только для смены версии или после неудачной сборки.
 set -euo pipefail
 umask 022
 
@@ -57,7 +63,7 @@ for a in "$@"; do
   esac
 done
 
-# --- input checks: everything below runs as root and some values reach sed, make and rm -rf ---
+# --- input checks: everything below runs as root and some values reach sed, make and rm -rf · проверка входных данных: всё ниже работает от root, а часть значений попадает в sed, make и rm -rf ---
 [[ "$AWG_TAG" =~ ^v[0-9]+(\.[0-9]+)+(-[0-9]+)?$ ]] || die "AWG_TAG must look like v3.1.20261113-02"
 if [ -z "$AWG_COMMIT" ]; then
   [ "$AWG_TAG" = "$DEFAULT_TAG" ] \
@@ -67,7 +73,7 @@ fi
 [[ "$AWG_COMMIT" =~ ^[0-9a-f]{40}$ ]] || die "AWG_COMMIT must be a full 40-character commit hash"
 [[ "$AWG_REPO_URL" =~ ^https://[A-Za-z0-9./_-]+$ ]] || die "AWG_REPO_URL must be a plain https:// URL"
 ver="${AWG_TAG#v}"
-ver="${ver%%-*}"                       # v3.1.20261113-02 -> 3.1.20261113
+ver="${ver%%-*}"                       # v3.1.20261113-02 -> 3.1.20261113 · из v3.1.20261113-02 получается 3.1.20261113
 src_dir="/usr/src/amneziawg-$ver"
 kernel="$(uname -r)"
 
@@ -78,7 +84,7 @@ command -v flock >/dev/null || die "flock (util-linux) is required"
 exec 9>"$LOCK"
 flock -n 9 || die "another install-el10.sh is running"
 
-dkms_has() {  # dkms_has [kernel] - is this version installed (for that kernel)?
+dkms_has() {  # dkms_has [kernel] - is this version installed (for that kernel)? · dkms_has [ядро] - установлена ли эта версия (для этого ядра)?
   local out
   out="$(dkms status -m amneziawg -v "$ver" ${1:+-k "$1"} 2>/dev/null || true)"
   [[ "$out" == *installed* ]]
@@ -131,7 +137,8 @@ else
     || die "dnf failed; dkms comes from EPEL (dnf install epel-release), kernel-devel must match $kernel"
 
   if [ -d "$src_dir" ]; then
-    # Source from an earlier run: reuse it only if this script put it there from the same commit.
+    # EN: Source from an earlier run: reuse it only if this script put it there from the same commit.
+    # RU: Исходники от прошлого запуска: используем, только если их положил этот скрипт из того же коммита.
     [ "$(cat "$src_dir/$MARKER" 2>/dev/null || true)" = "$AWG_TAG $AWG_COMMIT" ] \
       || die "$src_dir was not installed by this script from $AWG_TAG; use --reinstall to replace it"
     python3 "$PATCH" --check "$src_dir" >/dev/null || die "$src_dir is not patched; use --reinstall"
@@ -143,8 +150,10 @@ else
     git -c advice.detachedHead=false clone -q --depth 1 --branch "$AWG_TAG" -- "$AWG_REPO_URL" "$tmp/awg"
     got="$(git -C "$tmp/awg" rev-parse HEAD)"
     [ "$got" = "$AWG_COMMIT" ] || die "tag $AWG_TAG points to $got, expected $AWG_COMMIT; refusing to build"
-    # The tag carries version 1.0.0 in dkms.conf and the Makefile; use the release version instead,
-    # so /usr/src/amneziawg-<version>, "dkms -v" and "modinfo amneziawg" agree.
+    # EN: The tag carries version 1.0.0 in dkms.conf and the Makefile; use the release version instead,
+    #   so /usr/src/amneziawg-<version>, "dkms -v" and "modinfo amneziawg" agree.
+    # RU: В dkms.conf и Makefile этого тега стоит версия 1.0.0; вместо неё ставим версию релиза,
+    #   чтобы /usr/src/amneziawg-<версия>, "dkms -v" и "modinfo amneziawg" совпадали.
     sed -i "s/^PACKAGE_VERSION=.*/PACKAGE_VERSION=\"$ver\"/" "$tmp/awg/src/dkms.conf"
     sed -i "s/^WIREGUARD_VERSION = .*/WIREGUARD_VERSION = $ver/" "$tmp/awg/src/Makefile"
     python3 "$PATCH" "$tmp/awg/src"

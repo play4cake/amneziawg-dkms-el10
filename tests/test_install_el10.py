@@ -1,7 +1,11 @@
-"""Input checks of install-el10.sh. They run before the root check, so these tests need no root and
+"""EN: Input checks of install-el10.sh. They run before the root check, so these tests need no root and
 change nothing. As root the script would go on to install packages, so the tests refuse to run as root.
 
 Run from the repository root:  python3 -m unittest discover -s tests -v
+RU: Проверки входных данных в install-el10.sh. Они выполняются до проверки на root, поэтому этим тестам root
+не нужен и они ничего не меняют. От root скрипт начал бы ставить пакеты, поэтому от root тесты не запускаются.
+
+Запуск из корня репозитория:  python3 -m unittest discover -s tests -v
 """
 import os
 import subprocess
