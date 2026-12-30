@@ -1,6 +1,9 @@
-"""Tests for el10-compat-patch.py on a synthetic source tree shaped like upstream src/compat/.
+"""EN: Tests for el10-compat-patch.py on a synthetic source tree shaped like upstream src/compat/.
 
 Run from the repository root:  python3 -m unittest discover -s tests -v
+RU: Тесты el10-compat-patch.py на искусственном дереве исходников, устроенном как src/compat/ в исходном проекте.
+
+Запуск из корня репозитория:  python3 -m unittest discover -s tests -v
 """
 import contextlib
 import importlib.util
@@ -106,7 +109,7 @@ class PatchTest(unittest.TestCase):
                       "#define timer_container_of from_timer\n", h)
         self.assertIn("#if LINUX_VERSION_CODE < KERNEL_VERSION(6, 16, 0) && !defined(COMPAT_HAS_CHACHA_STATE)\n"
                       "#include <crypto/chacha.h>\n", h)
-        self.assertIn("#define ISRHEL9\n", h)  # unrelated code untouched
+        self.assertIn("#define ISRHEL9\n", h)  # unrelated code untouched · посторонний код не тронут
 
     def test_kbuild_detection_before_config_hz(self):
         run(self.src)
@@ -128,13 +131,15 @@ class PatchTest(unittest.TestCase):
     def test_check_mode(self):
         r = run("--check", self.src)
         self.assertEqual(r.returncode, 1)
-        self.assertEqual(self.read("compat.h"), COMPAT_H)  # --check never writes
+        self.assertEqual(self.read("compat.h"), COMPAT_H)  # --check never writes · --check никогда не пишет
         run(self.src)
         self.assertEqual(run("--check", self.src).returncode, 0)
 
     def test_repo_root_and_dkms_layout(self):
-        self.assertEqual(run(self.tmp.name).returncode, 0)  # repository root with src/compat
-        self.assertEqual(run("--check", self.src).returncode, 0)  # src/ itself, like /usr/src/amneziawg-<ver>
+        self.assertEqual(run(self.tmp.name).returncode, 0)  # repository root with src/compat · корень репозитория с src/compat
+        # EN: src/ itself, like /usr/src/amneziawg-<ver>
+        # RU: сама папка src/, как /usr/src/amneziawg-<ver>
+        self.assertEqual(run("--check", self.src).returncode, 0)
 
     def test_missing_block_writes_nothing(self):
         self.write("compat.h", COMPAT_H.replace("#define WQ_PERCPU 0\n", ""))

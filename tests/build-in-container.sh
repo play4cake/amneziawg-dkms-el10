@@ -1,10 +1,16 @@
 #!/usr/bin/env bash
-# Build the patched module against the kernel-devel of an EL10 container image.
-# Needs podman or docker; nothing is installed on the host and no root is needed with rootless podman.
-# The upstream tag and commit are read from install-el10.sh, so the test always uses the pinned source.
+# EN: Build the patched module against the kernel-devel of an EL10 container image.
+#   Needs podman or docker; nothing is installed on the host and no root is needed with rootless podman.
+#   The upstream tag and commit are read from install-el10.sh, so the test always uses the pinned source.
 #
-# Usage: tests/build-in-container.sh [image]   (default docker.io/rockylinux/rockylinux:10)
-# Give full image names: podman cannot ask which registry a short name means when there is no terminal.
+#   Usage: tests/build-in-container.sh [image]   (default docker.io/rockylinux/rockylinux:10)
+#   Give full image names: podman cannot ask which registry a short name means when there is no terminal.
+# RU: Собирает исправленный модуль с kernel-devel из образа контейнера EL10.
+#   Нужен podman или docker; на хост ничего не ставится, с podman без root права root не нужны.
+#   Тег и коммит исходников читаются из install-el10.sh, поэтому тест всегда берёт закреплённую версию.
+#
+#   Запуск: tests/build-in-container.sh [образ]   (по умолчанию docker.io/rockylinux/rockylinux:10)
+#   Указывайте полное имя образа: без терминала podman не может спросить, какой реестр имеется в виду.
 set -euo pipefail
 
 image="${1:-docker.io/rockylinux/rockylinux:10}"

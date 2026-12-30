@@ -5,7 +5,8 @@ on:
     branches: [main]
   pull_request:
   schedule:
-    # weekly: a new EL10 kernel-devel can bring another backport
+    # EN: weekly: a new EL10 kernel-devel can bring another backport
+    # RU: раз в неделю: новый kernel-devel для EL10 может принести ещё один перенесённый API
     - cron: "17 5 * * 1"
 
 permissions:

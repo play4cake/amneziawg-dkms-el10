@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Make amneziawg-linux-kernel-module build on RHEL 10 family kernels.
+"""EN: Make amneziawg-linux-kernel-module build on RHEL 10 family kernels.
 
 RHEL / Rocky / AlmaLinux / CentOS Stream 10 kernels report 6.12 in LINUX_VERSION_CODE,
 but newer minor releases carry APIs backported from 6.15-6.18. The upstream compat.h
@@ -30,6 +30,37 @@ Exit codes: 0 patched (or already patched), 1 --check: not patched yet but patch
 Files are only written when every change can be applied, each one atomically; if the second
 write fails, the first file is put back. On a mainline kernel the patch changes nothing:
 the version checks still decide first, and a header probe can only find what is really there.
+RU: Позволяет собрать amneziawg-linux-kernel-module на ядрах семейства RHEL 10.
+
+Ядра RHEL / Rocky / AlmaLinux / CentOS Stream 10 сообщают в LINUX_VERSION_CODE версию 6.12,
+но в новых минорных выпусках есть API, перенесённые из 6.15-6.18. Исходный compat.h
+смотрит только на номер версии, объявляет эти API второй раз, и сборка падает:
+
+    timer_container_of, struct sockaddr_inet, netif_threaded_enable,
+    struct rtnl_newlink_params, WQ_PERCPU, struct chacha_state
+
+Скрипт учит сборку смотреть в заголовки самого ядра (в compat/Kbuild.include, так же,
+как там уже определяются crypto_memneq и addr_gen_mode) и пропускать каждую
+замену из compat, если в ядре этот API уже есть.
+Набор API у минорных выпусков EL10 разный, поэтому общего условия
+"RHEL_MAJOR == 10" недостаточно.
+
+Первые пять проверок совпадают с pull request #258 в исходном проекте (на 2026-12 ещё открыт);
+struct chacha_state появилась в CentOS Stream 10, и там её нет. Когда поддержка EL10 войдёт
+в релиз исходного проекта, этот скрипт больше не нужен.
+
+Запуск:
+    el10-compat-patch.py SRC_DIR            исправить на месте
+    el10-compat-patch.py --check SRC_DIR    показать состояние, ничего не менять
+
+SRC_DIR - исходники модуля: корень репозитория, его папка src/ или
+установленное дерево DKMS, например /usr/src/amneziawg-<версия>.
+
+Коды возврата: 0 исправлено (или уже было исправлено), 1 --check: ещё не исправлено, но можно,
+2 ошибка (незнакомое устройство исходников, дерево исправлено частично или иначе).
+Файлы записываются, только если применимы все изменения, каждый атомарно; если вторая
+запись не удалась, первый файл возвращается. На обычном ядре патч ничего не меняет:
+сначала по-прежнему решают проверки версии, а проверка заголовков находит только то, что там есть.
 """
 import os
 import sys
@@ -38,7 +69,8 @@ import tempfile
 MARK = "el10-compat-patch.py"
 LEGACY_MARK = "ISRHEL10"
 
-# (macro, header under $(srctree), fixed string that proves the API exists, compat.h block start)
+# EN: (macro, header under $(srctree), fixed string that proves the API exists, compat.h block start)
+# RU: (макрос, заголовок в $(srctree), точная строка, которая доказывает наличие API, начало блока в compat.h)
 FEATURES = (
     ("COMPAT_HAS_TIMER_CONTAINER_OF", "include/linux/timer.h", "define timer_container_of",
      "#if LINUX_VERSION_CODE < KERNEL_VERSION(6, 16, 0)\n#define timer_container_of from_timer\n"),
@@ -51,12 +83,14 @@ FEATURES = (
      "#if LINUX_VERSION_CODE < KERNEL_VERSION(6, 15, 0)\n#define COMPAT_CANNOT_USE_RTNL_NEWLINK_PARAMS\n"),
     ("COMPAT_HAS_WQ_PERCPU", "include/linux/workqueue.h", "WQ_PERCPU",
      "#if LINUX_VERSION_CODE < KERNEL_VERSION(6, 18, 0)\n#define WQ_PERCPU 0\n"),
-    # the 6.16 chacha API (struct chacha_state); CentOS Stream 10 has it, RHEL 10.3 does not yet
+    # EN: the 6.16 chacha API (struct chacha_state); CentOS Stream 10 has it, RHEL 10.3 does not yet
+    # RU: chacha API из 6.16 (struct chacha_state); в CentOS Stream 10 он есть, в RHEL 10.3 ещё нет
     ("COMPAT_HAS_CHACHA_STATE", "include/crypto/chacha.h", "struct chacha_state {",
      "#if LINUX_VERSION_CODE < KERNEL_VERSION(6, 16, 0)\n#include <crypto/chacha.h>\n"),
 )
 
-# The detection block goes right before this line of Kbuild.include.
+# EN: The detection block goes right before this line of Kbuild.include.
+# RU: Блок проверки вставляется прямо перед этой строкой в Kbuild.include.
 KBUILD_ANCHOR = "\nifdef CONFIG_HZ\n"
 
 
@@ -87,7 +121,9 @@ def kbuild_block():
 
 
 def state(compat_h, kbuild):
-    """'patched', 'clean' or raise PatchError for anything in between."""
+    """EN: 'patched', 'clean' or raise PatchError for anything in between.
+    RU: 'patched', 'clean' или исключение PatchError для всего промежуточного.
+    """
     if LEGACY_MARK in compat_h:
         raise PatchError("compat.h was patched with the older ISRHEL10 variant; start from a clean source tree")
     has_h = [f"!defined({m})" in compat_h for m, *_ in FEATURES]
@@ -134,7 +170,9 @@ def main(argv):
     if args and args[0] == "--check":
         check, args = True, args[1:]
     if len(args) != 1 or args[0].startswith("-"):
-        print(__doc__.strip(), file=sys.stderr)
+        lang = os.environ.get("LC_ALL") or os.environ.get("LC_MESSAGES") or os.environ.get("LANG") or ""
+        en, ru = __doc__.strip().split("\nRU: ")
+        print(ru if lang.startswith("ru") else en[4:], file=sys.stderr)
         return 2
     try:
         cdir = find_compat_dir(args[0])
@@ -147,7 +185,7 @@ def main(argv):
         if st == "patched":
             print(f"already patched: {cdir}")
             return 0
-        new_h, new_k = patched_texts(compat_h, kbuild)  # raises before anything is written
+        new_h, new_k = patched_texts(compat_h, kbuild)  # raises before anything is written · ошибка возникает до любой записи
         if check:
             print(f"not patched yet, patchable: {cdir}")
             return 1
@@ -155,7 +193,7 @@ def main(argv):
         try:
             write_atomic(hp, new_h)
         except BaseException:
-            write_atomic(kp, kbuild)  # put Kbuild.include back, so the tree is clean again
+            write_atomic(kp, kbuild)  # put Kbuild.include back, so the tree is clean again · вернуть Kbuild.include, чтобы дерево снова стало чистым
             raise
         print(f"patched {len(FEATURES)} compat blocks: {cdir}")
         return 0
