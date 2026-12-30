@@ -82,7 +82,7 @@ sudo ./install-el10.sh
 
 The installer:
 
-1. installs `kernel-devel`, `dkms`, `gcc`, `make` and `git`;
+1. installs `kernel-devel`, `dkms`, `elfutils-libelf-devel`, `gcc`, `make` and `git`;
 2. fetches the pinned upstream tag and stops if it does not point to the expected commit;
 3. applies the patch and copies the source to `/usr/src/amneziawg-<version>`;
 4. builds and installs the module for the running kernel with DKMS;
@@ -112,8 +112,17 @@ To build another upstream release, give both the tag and its commit: `sudo AWG_T
 <a id="en-patch"></a>
 ## 🔧 Only the patch
 
+Check the state of a source tree without changing it:
+
 ```bash
-python3 el10-compat-patch.py --check /usr/src/amneziawg-3.1.20261113   # 0 patched, 1 not yet, 2 error
+python3 el10-compat-patch.py --check /usr/src/amneziawg-3.1.20261113
+```
+
+The exit code is 0 if the tree is patched, 1 if not yet, 2 on an error.
+
+Apply the patch:
+
+```bash
 python3 el10-compat-patch.py path/to/amneziawg-linux-kernel-module/src
 ```
 
@@ -132,9 +141,12 @@ On a mainline kernel the patch changes nothing, because the version checks still
 DKMS builds the module for each new kernel from the patched source in `/usr/src`. If such a build fails, `awg-quick` quietly goes back to `amneziawg-go`: the VPN keeps working, but memory use grows again. To check:
 
 ```bash
-dkms status amneziawg     # the running kernel must be listed as installed
-pidof amneziawg-go        # should print nothing
+dkms status amneziawg
+pidof amneziawg-go
 ```
+
+- `dkms status amneziawg`: the running kernel must be listed as installed.
+- `pidof amneziawg-go`: should print nothing.
 
 <a id="en-remove"></a>
 ## 🧹 Remove
@@ -195,7 +207,18 @@ To run the checks yourself: `python3 -m unittest discover -s tests` for the patc
 <a id="ru-why"></a>
 ## 🔍 Почему сборка падает
 
-Ядра EL10 сообщают в `LINUX_VERSION_CODE` версию `6.12`, но с каждым минорным выпуском в них приходят новые функции из 6.15–6.18 (таблица в английской части). `compat.h` модуля смотрит только на номер версии и объявляет их второй раз.
+Ядра EL10 сообщают в `LINUX_VERSION_CODE` версию `6.12`, но с каждым минорным выпуском в них приходят новые API из 6.15–6.18. `compat.h` модуля смотрит только на номер версии и объявляет их второй раз:
+
+| API | Mainline | RHEL 10.0 / 10.1 | RHEL 10.2 | 10.3 | CentOS Stream 10 |
+| --- | --- | --- | --- | --- | --- |
+| `timer_container_of` | 6.16 | – | ✓ | ✓ | ✓ |
+| `netif_threaded_enable` | 6.17 | – | ✓ | ✓ | ✓ |
+| `WQ_PERCPU` | 6.18 | – | ✓ | ✓ | ✓ |
+| `struct sockaddr_inet` | 6.17 | – | – | ✓ | ✓ |
+| `struct rtnl_newlink_params` | 6.15 | – | – | ✓ | ✓ |
+| `struct chacha_state` | 6.16 | – | – | – | ✓ |
+
+Столбцы 10.0–10.2 взяты из запроса #258 в апстриме. Столбец 10.3 проверен на Rocky и Alma 10.3, столбец Stream 10 на ядре 6.12.0-295.
 
 `WQ_PERCPU` сборку даже не роняет. В этих ядрах это значение enum, и `#define WQ_PERCPU 0` из compat молча подменяет настоящий флаг.
 
@@ -203,7 +226,7 @@ To run the checks yourself: `python3 -m unittest discover -s tests` for the patc
 
 Первые пять проверок дают тот же `compat.h`, что запрос [#258](https://github.com/amnezia-vpn/amneziawg-linux-kernel-module/pull/258) в апстриме. На декабрь 2026 он не принят. Проверка `struct chacha_state` добавлена сверх него: её в том запросе нет. Когда поддержка EL10 выйдет в релизе апстрима, этот репозиторий больше не нужен.
 
-<p align="center"><img src="docs/why-it-fails.png" alt="До: compat.h смотрит на номер версии и объявляет struct sockaddr_inet второй раз. После: сборка смотрит в заголовки ядра. Ниже: шесть функций по выпускам" width="100%"><br><sub>Схема (подписи на английском), внизу — таблица функций по выпускам</sub></p>
+<p align="center"><img src="docs/why-it-fails.png" alt="До: compat.h смотрит на номер версии и объявляет struct sockaddr_inet второй раз. После: сборка смотрит в заголовки ядра. Ниже: шесть функций по выпускам" width="100%"><br><sub>Схема (подписи на английском), внизу таблица API по выпускам</sub></p>
 
 <a id="ru-what-you-need"></a>
 ## 📦 Что нужно
@@ -224,7 +247,7 @@ sudo ./install-el10.sh
 
 Установщик:
 
-1. ставит `kernel-devel`, `dkms`, `gcc`, `make` и `git`;
+1. ставит `kernel-devel`, `dkms`, `elfutils-libelf-devel`, `gcc`, `make` и `git`;
 2. скачивает закреплённый тег апстрима и останавливается, если тег указывает не на ожидаемый коммит;
 3. применяет патч и копирует исходники в `/usr/src/amneziawg-<версия>`;
 4. собирает и ставит модуль под текущее ядро через DKMS;
@@ -234,22 +257,39 @@ sudo ./install-el10.sh
 
 <p align="center"><img src="docs/terminal-install.svg" alt="Анимированный терминал: install-el10.sh, dkms status, повторный запуск" width="95%"><br><sub>Пример. Статичный кадр: <a href="docs/terminal-install.png">terminal-install.png</a></sub></p>
 
-Проверка: `dkms status amneziawg` и `lsmod | grep amneziawg`.
+Проверьте результат:
 
-Ключи:
+```bash
+dkms status amneziawg
+lsmod | grep amneziawg
+```
 
-- `--rebuild` — пересобрать под текущее ядро из уже лежащих исходников;
-- `--reinstall` — удалить эту версию и поставить заново;
-- `--uninstall` — убрать модуль из DKMS, исходники и автозагрузку;
-- `--no-autoload` — без шага 5;
-- `--force` — попробовать на системе не из семейства RHEL 10.
+| Ключ | Что делает |
+| --- | --- |
+| `--rebuild` | пересобрать под текущее ядро из уже лежащих исходников |
+| `--reinstall` | удалить эту версию и поставить заново |
+| `--uninstall` | убрать модуль из DKMS, исходники и файл автозагрузки |
+| `--no-autoload` | пропустить шаг 5 |
+| `--force` | попробовать на системе не из семейства RHEL 10 |
 
 Чтобы собрать другой релиз апстрима, задайте и тег, и его коммит: `sudo AWG_TAG=v3.1.x AWG_COMMIT=<хеш из 40 символов> ./install-el10.sh`. Хеш покажет `git ls-remote https://github.com/amnezia-vpn/amneziawg-linux-kernel-module <тег>`.
 
 <a id="ru-patch"></a>
 ## 🔧 Только патч
 
-`python3 el10-compat-patch.py --check <исходники>` показывает состояние и ничего не меняет: 0 — пропатчено, 1 — ещё нет, 2 — ошибка. Без `--check` скрипт патчит.
+Проверить состояние исходников, ничего не меняя:
+
+```bash
+python3 el10-compat-patch.py --check /usr/src/amneziawg-3.1.20261113
+```
+
+Код возврата 0, если исходники пропатчены, 1, если ещё нет, 2 при ошибке.
+
+Применить патч:
+
+```bash
+python3 el10-compat-patch.py path/to/amneziawg-linux-kernel-module/src
+```
 
 Меняются два файла, `compat/compat.h` и `compat/Kbuild.include`:
 
@@ -265,13 +305,22 @@ sudo ./install-el10.sh
 
 DKMS сам собирает модуль под новое ядро из пропатченных исходников в `/usr/src`. Если сборка упала, `awg-quick` молча вернётся на `amneziawg-go`. VPN при этом работает, но память снова растёт. Как проверить:
 
-- в `dkms status amneziawg` должно быть текущее ядро со статусом installed;
-- `pidof amneziawg-go` не должен ничего выводить.
+```bash
+dkms status amneziawg
+pidof amneziawg-go
+```
+
+- `dkms status amneziawg`: в списке должно быть текущее ядро со статусом installed.
+- `pidof amneziawg-go`: не должен ничего выводить.
 
 <a id="ru-remove"></a>
 ## 🧹 Удаление
 
-`sudo ./install-el10.sh --uninstall` убирает модуль из DKMS для всех ядер, исходники и автозагрузку. Уже загруженный модуль остаётся в памяти до перезагрузки или `modprobe -r amneziawg`.
+```bash
+sudo ./install-el10.sh --uninstall
+```
+
+Команда убирает модуль из DKMS для всех ядер, исходники и файл автозагрузки. Уже загруженный модуль остаётся в памяти до перезагрузки или `modprobe -r amneziawg`.
 
 <a id="ru-safety"></a>
 ## 🔒 Безопасность
@@ -304,6 +353,6 @@ DKMS сам собирает модуль под новое ядро из про
 <a id="ru-license"></a>
 ## 📄 Лицензия
 
-Скрипты репозитория — [MIT](LICENSE). Сам модуль AmneziaWG — GPL-2.0, в репозиторий не входит. Проект не связан с Amnezia, Red Hat, Rocky Linux и AlmaLinux.
+Скрипты репозитория под лицензией [MIT](LICENSE). Сам модуль AmneziaWG под GPL-2.0 и в репозиторий не входит. Проект не связан с Amnezia, Red Hat, Rocky Linux и AlmaLinux.
 
 <p align="right"><a href="#contents">⬆️ Содержание</a></p>
